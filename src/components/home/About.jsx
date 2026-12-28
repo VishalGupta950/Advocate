@@ -23,7 +23,7 @@ function PrincipleCard({ title, description, Icon }) {
 export default function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-hidden bg-[#fbf5ee] text-[#191b16] lg:grid lg:grid-cols-2">
-      <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-14 lg:py-10 lg:pl-[9.5%] lg:pr-4 xl:py-12 2xl:py-14">
+      <div className="relative z-10 px-6 pb-12 pt-44 sm:px-10 sm:pb-14 sm:pt-48 md:pt-24 lg:pb-10 lg:pl-[9.5%] lg:pr-4 lg:pt-24 xl:pb-12 xl:pt-28 2xl:pb-14">
         <div className="flex items-center gap-5">
           <span className="text-sm font-semibold uppercase tracking-wide xl:text-base">About Our Chambers</span>
           <span aria-hidden="true" className="h-px w-16 bg-[#ad7b1c]" />
