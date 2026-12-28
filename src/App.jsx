@@ -1,5 +1,7 @@
 import Navbar from './components/layout/Navbar';
 import Blog from './pages/Blog';
+import SectionDivider from './components/sections/SectionDivider';
+import ChambersLibrary from './components/sections/ChambersLibrary';
 import { About, Hero, QuickActions } from './pages/Home';
 
 export default function App() {
@@ -16,6 +18,10 @@ export default function App() {
           <Hero />
           <QuickActions />
           <About />
+          <div className="relative z-20 h-0">
+            <SectionDivider />
+          </div>
+          <ChambersLibrary />
         </main>
       )}
     </>
