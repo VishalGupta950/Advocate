@@ -1,10 +1,17 @@
 import { useState } from "react";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import logo from "../../assets/logos/logo-white.png";
 import { navLinks } from "../../config/navigation";
 
-const Navbar = () => {
+const Navbar = ({ isBlogPage = false }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const activeHref = isBlogPage ? "/blog" : "#home";
+  const homeLinkPrefix = isBlogPage ? "/" : "";
+  const links = navLinks.map(({ label, href }) => ({
+    label,
+    href: href.startsWith("#") ? homeLinkPrefix + href : href,
+    isCurrent: href === activeHref,
+  }));
 
   return (
     <header className="absolute inset-x-0 top-0 z-30">
@@ -13,7 +20,7 @@ const Navbar = () => {
         className="mx-auto flex h-[84px] items-center justify-between gap-5 px-[5.7%] min-[1100px]:h-[clamp(78px,5.6vw,108px)] min-[1100px]:gap-[2vw] min-[1100px]:pr-[2%]"
       >
         <div className="flex shrink-0 items-center gap-[2vw]">
-          <a href="#home" aria-label="South Asian Law Chambers home">
+          <a href={homeLinkPrefix + "#home"} aria-label="South Asian Law Chambers home">
             <img
               src={logo}
               alt="South Asian Law Chambers — Advocates & Solicitors"
@@ -29,22 +36,21 @@ const Navbar = () => {
         </div>
 
         <ul className="ml-auto hidden items-center gap-[2.1vw] min-[1100px]:flex">
-          {navLinks.map(({ label, href, hasChevron }) => (
+          {links.map(({ label, href, isCurrent }) => (
             <li key={href}>
               <a
                 href={href}
-                aria-current={href === "#home" ? "page" : undefined}
-                className={`nav-link flex items-center gap-2 whitespace-nowrap text-[clamp(13px,1.02vw,18px)] font-medium transition-colors hover:text-primary ${href === "#home" ? "nav-link-active text-primary" : "text-ivory"}`}
+                aria-current={isCurrent ? "page" : undefined}
+                className={`nav-link flex items-center gap-2 whitespace-nowrap text-[clamp(13px,1.02vw,18px)] font-medium transition-colors hover:text-primary ${isCurrent ? "nav-link-active text-primary" : "text-ivory"}`}
               >
                 {label}
-                {hasChevron && <ChevronDown size={16} aria-hidden="true" />}
               </a>
             </li>
           ))}
         </ul>
 
         <a
-          href="#contact"
+          href={homeLinkPrefix + "#contact"}
           className="gold-button hidden shrink-0 items-center justify-center gap-2.5 rounded-[10px] px-[1.3vw] py-3.5 text-[clamp(13px,1vw,18px)] font-semibold min-[1100px]:inline-flex"
         >
           <Phone size={19} aria-hidden="true" />
@@ -68,10 +74,11 @@ const Navbar = () => {
           id="mobile-navigation"
           className="mx-5 space-y-1 rounded-xl border border-white/15 bg-[#17130f] p-4 shadow-xl min-[1100px]:hidden"
         >
-          {navLinks.map(({ label, href }) => (
+          {links.map(({ label, href, isCurrent }) => (
             <li key={href}>
               <a
                 href={href}
+                aria-current={isCurrent ? "page" : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 className="block rounded-md px-3 py-3 text-sm font-medium hover:bg-white/10 hover:text-primary"
               >
