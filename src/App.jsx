@@ -1,3 +1,4 @@
+import LegalExpertise from './components/sections/LegalExpertise';
 import Navbar from './components/layout/Navbar';
 import Blog from './pages/Blog';
 import SectionDivider from './components/sections/SectionDivider';
@@ -22,6 +23,7 @@ export default function App() {
             <SectionDivider />
           </div>
           <ChambersLibrary />
+          <LegalExpertise />
         </main>
       )}
     </>
